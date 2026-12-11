@@ -1,0 +1,51 @@
+{
+  "n_train": 279427,
+  "n_test": 69964,
+  "split": "GroupShuffleSplit by business_id (no leakage)",
+  "accuracy": 0.8260533988908582,
+  "macro_f1": 0.729186749020494,
+  "per_class": {
+    "negative": {
+      "precision": 0.8435596307228538,
+      "recall": 0.8251121076233184,
+      "f1-score": 0.8342338985156201,
+      "support": 16279.0
+    },
+    "neutral": {
+      "precision": 0.3523413281122532,
+      "recall": 0.6138430926662877,
+      "f1-score": 0.4477039494143257,
+      "support": 7036.0
+    },
+    "positive": {
+      "precision": 0.9583562692961253,
+      "recall": 0.8583892473579283,
+      "f1-score": 0.9056223991315361,
+      "support": 46649.0
+    }
+  },
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion_matrix": [
+    [
+      13432,
+      2438,
+      409
+    ],
+    [
+      1386,
+      4319,
+      1331
+    ],
+    [
+      1105,
+      5501,
+      40043
+    ]
+  ],
+  "class_weight": "balanced",
+  "note": "Labels derived from stars (<=2 neg, 3 neu, >=4 pos): weak supervision."
+}

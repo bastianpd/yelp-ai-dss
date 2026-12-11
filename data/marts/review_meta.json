@@ -1,0 +1,13 @@
+{
+  "reviews": 6990280,
+  "date_min": "2005-02-16",
+  "date_max": "2022-01-19",
+  "cutoff_recent": "2020-01-19",
+  "trend_counts": {
+    "stable": 30553,
+    "insufficient data": 26196,
+    "deteriorating": 3867,
+    "improving": 2873
+  },
+  "sample_rows": 349391
+}
