@@ -1,0 +1,17 @@
+# raw / large data never goes to Git
+data/raw/
+data/interim/
+data/processed/
+*.zip
+*.json.gz
+yelp_academic_dataset_*
+**/_tmp/
+# keep small marts + model artifacts
+!data/marts/
+!data/marts/**
+__pycache__/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+logs/*.log
+.env
