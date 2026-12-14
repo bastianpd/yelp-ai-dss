@@ -1,37 +1,18 @@
 import streamlit as st
-from utils import setup, mart, meta, MARTS
-import plotly.express as px
+st.set_page_config(page_title="Yelp Insights", page_icon="🍽️", layout="wide")
+import utils
+utils.inject_css()
 
-setup("Home", "🍽️")
-m = meta(); b = mart("business")
-st.title("Yelp AI Decision Support System")
-st.caption("Explainable analytics for customer-experience intelligence · Data Analysis → Data Engineering → ML/NLP → XAI")
-
-c = st.columns(4)
-c[0].metric("Businesses analysed", f"{m.get('n_businesses', 0):,}")
-c[1].metric("Reviews counted (business file)", f"{m.get('n_reviews_in_business_file', 0):,}")
-c[2].metric("Mean rating (global)", f"{m.get('global_mean_stars', 0):.2f} ★")
-c[3].metric("States usable (n≥100)", int(mart("state")["usable"].sum()))
-
-st.subheader("Ask the data")
-cols = st.columns(4)
-items = [("1 · Categories", "Which categories show the highest satisfaction?", "pages/1_Categories.py"),
-         ("2 · Geography", "How does satisfaction vary across cities and states?", "pages/2_Geography.py"),
-         ("3 · Volume vs rating", "Is review volume related to rating?", "pages/3_Volume_vs_Rating.py"),
-         ("4 · Trends", "Who is improving or deteriorating over time?", "pages/4_Trends.py")]
-for col, (t, q, p) in zip(cols, items):
-    with col:
-        st.markdown(f'<div class="card"><h4>{t}</h4><span class="note">{q}</span></div>', unsafe_allow_html=True)
-        st.page_link(p, label="Open →")
-
-st.subheader("Use the models")
-c1, c2, c3 = st.columns(3)
-with c1:
-    st.markdown('<div class="card"><h4>🛍️ Explainable recommender</h4><span class="note">Browse like an e-commerce catalogue: filter, sort, and get “similar places” with the reason why.</span></div>', unsafe_allow_html=True)
-    st.page_link("pages/5_Recommender.py", label="Open →")
-with c2:
-    st.markdown('<div class="card"><h4>💬 Sentiment + XAI</h4><span class="note">Paste a review; see the prediction and which words drove it.</span></div>', unsafe_allow_html=True)
-    st.page_link("pages/6_Sentiment_XAI.py", label="Open →")
-with c3:
-    st.markdown('<div class="card"><h4>🧪 Data quality & model cards</h4><span class="note">Limitations, sampling, validation – what you can and cannot conclude.</span></div>', unsafe_allow_html=True)
-    st.page_link("pages/7_Quality_and_Models.py", label="Open →")
+nav = st.navigation({
+    "": [st.Page("views/home.py", title="Home", icon=":material/home:", default=True)],
+    "Explore the market": [
+        st.Page("views/categories.py", title="Top categories", icon=":material/category:", url_path="categories"),
+        st.Page("views/geography.py", title="Cities & states", icon=":material/map:", url_path="places"),
+        st.Page("views/volume.py", title="Popularity vs rating", icon=":material/trending_up:", url_path="popularity"),
+        st.Page("views/trends.py", title="Rising & falling", icon=":material/show_chart:", url_path="trends")],
+    "Smart tools": [
+        st.Page("views/recommender.py", title="Find a place", icon=":material/storefront:", url_path="find"),
+        st.Page("views/sentiment.py", title="Read a review", icon=":material/rate_review:", url_path="review")],
+    "About": [st.Page("views/about.py", title="Data & methods", icon=":material/verified:", url_path="about")],
+})
+nav.run()
