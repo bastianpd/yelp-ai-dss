@@ -12,7 +12,7 @@ ok = int(vc.get("improving", 0) + vc.get("deteriorating", 0) + vc.get("stable", 
 takeaway(f"Among {ok:,} businesses with enough reviews, <b>{int(vc.get('improving',0)):,}</b> are clearly improving and <b>{int(vc.get('deteriorating',0)):,}</b> are slipping since {cut}. "
          f"The rest are stable.")
 k = st.columns(3)
-k[0].metric("Rising 🚀", f"{int(vc.get('improving', 0)):,}"); k[1].metric("Slipping 📉", f"{int(vc.get('deteriorating', 0)):,}"); k[2].metric("Steady", f"{int(vc.get('stable', 0)):,}")
+k[0].metric("Rising", f"{int(vc.get('improving', 0)):,}"); k[1].metric("Slipping", f"{int(vc.get('deteriorating', 0)):,}"); k[2].metric("Steady", f"{int(vc.get('stable', 0)):,}")
 f = px.pie(names=[x.title() for x in ["improving", "stable", "deteriorating"]],
            values=[int(vc.get(x, 0)) for x in ["improving", "stable", "deteriorating"]], hole=.62,
            color_discrete_sequence=[TEAL, "#D9D2CD", RED])

@@ -42,7 +42,7 @@ if st.session_state.sel and st.session_state.sel in rec.idx:
     sim = rec.similar(st.session_state.sel, 6, km, alpha)
     cc = st.columns(3)
     for i, (_, r) in enumerate(sim.iterrows()):
-        why = "".join(f'<span class="pill match">✓ {w}</span>' for w in r.why) or '<span class="pill match">✓ similar mix of categories</span>'
+        why = "".join(f'<span class="pill match">{w}</span>' for w in r.why) or '<span class="pill match">similar mix of categories</span>'
         with cc[i % 3]:
             st.markdown(f'<div class="shop"><span class="score">{r.similarity*100:.0f}%</span><h4>{r["name"]}</h4>'
                         f'<span class="stars">{stars_html(r.stars)}</span> <span class="meta">{r.stars:.1f} · {r.review_count:,} reviews · {r.distance_km:.1f} km away</span><br>'
