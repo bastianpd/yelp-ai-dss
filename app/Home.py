@@ -35,15 +35,3 @@ with c2:
 with c3:
     st.markdown('<div class="card"><h4>🧪 Data quality & model cards</h4><span class="note">Limitations, sampling, validation – what you can and cannot conclude.</span></div>', unsafe_allow_html=True)
     st.page_link("pages/7_Quality_and_Models.py", label="Open →")
-
-st.subheader("How the system is built")
-st.markdown("""
-```
-Yelp zips (not in Git) ──ETL──▶ Parquet (Drive/Colab) ──scripts/──▶ small marts (data/marts, in Git)
-                                                          │                      │
-                                  train_sentiment.py ─────┘             Streamlit app (this site)
-                                  (TF-IDF+LogReg, grouped split)         DuckDB/Pandas · Plotly · XAI
-```
-**Principle:** the raw dataset never goes to GitHub. Only aggregated, reproducible marts and small model artifacts are versioned, so the app deploys anywhere in seconds.
-""")
-st.caption("Dataset: Yelp Open Dataset (academic/personal use). Not affiliated with Yelp. Figures on every page are computed from the data – none are simulated.")
