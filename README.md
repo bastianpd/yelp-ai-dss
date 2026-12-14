@@ -1,8 +1,6 @@
-# Yelp Insights: What Makes Customers Happy? Analysis, Sentiment and Explainable Recommendations
+# Yelp AI Decision Support System
 **An explainable analytics platform for customer-experience intelligence and personalised business recommendations.**
-
-
-An end-to-end project on the Yelp Open Dataset: 150,209 businesses (after cleaning) and 6.99M reviews (2005–2022). It covers (1) data quality fixes (mislabelled state, duplicates, city normalisation), (2) category/state/city satisfaction with fair rankings for small samples, (3) the relationship between review volume and rating, (4) rising vs slipping businesses (last 24 months vs earlier, Welch t-test, minimum change 0.25★), (5) sentiment analysis (VADER baseline and TF-IDF + logistic regression: 82.6% accuracy, macro-F1 0.73, grouped split by business to avoid leakage) and (6) a content-based recommender evaluated offline against a popularity baseline (Recall@10 7.7% vs 9.8%, so popularity won). Neutral reviews are the hardest class. Ratings are business-level averages from a curated sample, so patterns are descriptive, not causal. Live app: https://yelp-ai-dss-p2s.streamlit.app/ · Code: https://github.com/bastianpd/yelp-ai-dss
+Data Analysis → Data Engineering → ML/NLP → Explainable AI, delivered as an interactive web app.
 
 > Dataset: [Yelp Open Dataset](https://www.yelp.com/dataset) (150,346 businesses; 6.99M reviews, 2005-2022). The raw files are **never committed**; only small, reproducible marts are.
 
@@ -48,3 +46,7 @@ Docker: `docker build -t yelp-dss . && docker run -p 8501:8501 yelp-dss`. Deploy
 - Sentiment labels come from stars (weak supervision); the neutral class is weakest (notebook: recall ≈ 0.28).
 - The recommender blend weight (content vs quality) is a transparent, adjustable choice, not a tuned optimum; offline metrics come from `evaluate_recommender.py`.
 - Reference paper (Alam et al., *Yelp Dataset Analysis using Scalable Big Data*) used only as a methodological baseline.
+
+## Credits & operations
+- Icons: [Google Material Symbols](https://fonts.google.com/icons) (Apache-2.0), embedded as inline SVG (`app/icons.py`).
+- Keep-alive: `.github/workflows/keep-alive.yml` opens the live app in a headless browser every 6 h (see DEPLOY.md).

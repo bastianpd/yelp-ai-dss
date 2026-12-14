@@ -22,3 +22,10 @@ Alternatives: **Hugging Face Spaces** (SDK: Docker, uses the included `Dockerfil
 <iframe src="https://<name>.streamlit.app/?embed=true" style="width:100%;height:900px;border:0" loading="lazy"></iframe>
 ```
 - If you host on Hugging Face Spaces, use the *Embed this Space* URL.
+
+## Keeping the app awake (Streamlit Community Cloud)
+Idle apps are put to sleep (~12 h without visitors). A plain HTTP request does not wake them: a real browser must open the app.
+`.github/workflows/keep-alive.yml` runs `scripts/keep_alive.py` (headless Chromium) every 6 h and clicks the wake-up button if needed.
+- Set a repository variable `APP_URL` (Settings → Secrets and variables → Actions → Variables) if your URL changes.
+- GitHub pauses scheduled workflows after 60 days without repository activity – re-enable it in the Actions tab if that happens.
+- It is a best-effort workaround, not a guarantee (scheduled runs can be delayed).
