@@ -7,12 +7,12 @@ Data Analysis → Data Engineering → ML/NLP → Explainable AI, delivered as a
 ## The 4 business questions → where to answer them
 | Question | App page | Method |
 |---|---|---|
-| Which categories show the highest satisfaction? | 1 · Categories | per-category mean stars with Bayesian shrinkage + n≥30 gate |
-| How does satisfaction vary across cities/states? | 2 · Geography | state (n≥100) and city (n≥50) aggregates, map, `XMS` label error removed |
-| Is review volume related to rating? | 3 · Volume vs Rating | Spearman ρ + volume buckets + dispersion |
-| Who is improving / deteriorating? | 4 · Trends | recent 24 months vs earlier, Welch t-test (p<.05) and Δ≥0.25★ — needs review marts |
+| Which categories show the highest satisfaction? | Top categories | per-category mean stars with Bayesian shrinkage + n≥30 gate |
+| How does satisfaction vary across cities/states? | Cities & states | state (n≥100) and city (n≥50) aggregates, map, `XMS` label error removed |
+| Is review volume related to rating? | Popularity vs rating | Spearman ρ + volume buckets + dispersion |
+| Who is improving / deteriorating? | Rising & falling | recent 24 months vs earlier, Welch t-test (p<.05) and Δ≥0.25★ — needs review marts |
 
-Plus **5 · Recommender** (e-commerce-style catalogue, explainable "similar places"), **6 · Sentiment + XAI**, **7 · Quality & model cards**.
+Plus **Find a place** (e-commerce-style catalogue with explainable "more like this"), **Read a review** (sentiment with word-level explanations) and **Data & methods** (quality, model performance, limits).
 
 ## Findings computed from the data (business file, 150,209 businesses after cleaning)
 - **Volume vs rating:** overall Spearman ρ ≈ −0.002 (p=0.55) – but the relation is non-monotonic: among businesses with ≥50 reviews ρ = +0.116, mean stars rise from 3.64 (50-99 reviews) to 4.08 (1000+) and the share ≤2★ falls from 6.6% to 0%.
@@ -29,7 +29,7 @@ Yelp zips (local/Drive, NOT in Git)
         └─ scripts/train_sentiment.py      review_sample  → models/*.joblib + model card (grouped split)
         └─ scripts/evaluate_recommender.py review parquet → Recall/NDCG@K (popularity vs content)
 src/yelp_dss/   clean · stats · marts · reviews · sentiment (exact linear XAI) · recommender
-app/            Streamlit multipage app (Home + 7 pages)
+app/            Streamlit app: Home.py (navigation) + views/ (one file per page) + utils.py (theme, friendly labels)
 tests/          pytest (synthetic fixtures, test-only) + page smoke test · CI in .github/workflows
 ```
 ## Run locally
