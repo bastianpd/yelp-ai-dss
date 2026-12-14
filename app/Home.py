@@ -1,5 +1,5 @@
 import streamlit as st
-st.set_page_config(page_title="Yelp Insights", page_icon="🍽️", layout="wide")
+st.set_page_config(page_title="Yelp Insights", page_icon=":material/restaurant:", layout="wide")
 import utils
 utils.inject_css()
 

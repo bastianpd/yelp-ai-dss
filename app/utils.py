@@ -5,6 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import plotly.io as pio
 import streamlit as st
+from icons import icon
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -101,8 +102,10 @@ section[data-testid="stSidebar"] {background:#fff; border-right:1px solid #F0E6E
 .tile {background:#fff; border:1px solid #F0E6E0; border-radius:18px; padding:20px 20px 14px 20px;
        box-shadow:0 8px 24px -16px rgba(31,36,48,.25); transition:transform .15s, box-shadow .15s; height:100%;}
 .tile:hover {transform:translateY(-3px); box-shadow:0 16px 30px -16px rgba(211,35,35,.35);}
-.tile .ico {width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-       font-size:1.35rem; background:#FFF0EA; margin-bottom:10px;}
+.tile .ico {width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+       background:#FFF0EA; margin-bottom:12px;}
+.verdict {display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F0E6E0;border-radius:16px;padding:12px 16px;margin-bottom:8px;}
+.verdict b {font-size:1.25rem;font-weight:800;display:block;line-height:1.2;} .verdict span {color:#7A7F8C;font-size:.85rem;}
 .tile h4 {margin:0 0 4px 0; font-size:1.08rem; font-weight:700;}
 .tile p {margin:0 0 6px 0; color:#6b707c; font-size:.93rem;}
 
@@ -144,8 +147,8 @@ def takeaway(text: str):
     st.markdown(f'<div class="takeaway"><small>What the data says</small>{text}</div>', unsafe_allow_html=True)
 
 
-def tile(icon: str, title: str, text: str):
-    st.markdown(f'<div class="tile"><div class="ico">{icon}</div><h4>{title}</h4><p>{text}</p></div>', unsafe_allow_html=True)
+def tile(icon_name: str, title: str, text: str):
+    st.markdown(f'<div class="tile"><div class="ico">{icon(icon_name, 26, "#D32323")}</div><h4>{title}</h4><p>{text}</p></div>', unsafe_allow_html=True)
 
 
 def how(text: str):
@@ -187,3 +190,10 @@ def sentiment_model():
 
 def coming_soon():
     st.info("This view is being prepared and will appear here shortly.")
+
+
+def verdict(label: str, detail: str):
+    """Sentiment verdict with a Google icon: label in {positive, neutral, negative}."""
+    ico = {"positive": ("sentiment_satisfied", TEAL), "neutral": ("sentiment_neutral", "#F4B942"),
+           "negative": ("sentiment_dissatisfied", RED)}[label]
+    st.markdown(f'<div class="verdict">{icon(ico[0], 38, ico[1])}<div><b>{label.title()}</b><span>{detail}</span></div></div>', unsafe_allow_html=True)
