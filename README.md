@@ -1,6 +1,8 @@
-# Yelp AI Decision Support System
+# Yelp Insights: What Makes Customers Happy? Analysis, Sentiment and Explainable Recommendations
 **An explainable analytics platform for customer-experience intelligence and personalised business recommendations.**
-Data Analysis → Data Engineering → ML/NLP → Explainable AI, delivered as an interactive web app.
+
+
+An end-to-end project on the Yelp Open Dataset: 150,209 businesses (after cleaning) and 6.99M reviews (2005–2022). It covers (1) data quality fixes (mislabelled state, duplicates, city normalisation), (2) category/state/city satisfaction with fair rankings for small samples, (3) the relationship between review volume and rating, (4) rising vs slipping businesses (last 24 months vs earlier, Welch t-test, minimum change 0.25★), (5) sentiment analysis (VADER baseline and TF-IDF + logistic regression: 82.6% accuracy, macro-F1 0.73, grouped split by business to avoid leakage) and (6) a content-based recommender evaluated offline against a popularity baseline (Recall@10 7.7% vs 9.8%, so popularity won). Neutral reviews are the hardest class. Ratings are business-level averages from a curated sample, so patterns are descriptive, not causal. Live app: https://yelp-ai-dss-p2s.streamlit.app/ · Code: https://github.com/bastianpd/yelp-ai-dss
 
 > Dataset: [Yelp Open Dataset](https://www.yelp.com/dataset) (150,346 businesses; 6.99M reviews, 2005-2022). The raw files are **never committed**; only small, reproducible marts are.
 
