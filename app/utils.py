@@ -12,11 +12,11 @@ sys.path.insert(0, str(ROOT / "src"))
 MARTS, MODELS = ROOT / "data" / "marts", ROOT / "models"
 
 # ---- palette -------------------------------------------------------------------------------
-BLUE, CORAL, INK, MUTED, TEAL, SAND = "#072A66", "#FF7A59", "#1F2430", "#7A7F8C", "#1B998B", "#FFF4EE"
+RED, CORAL, INK, MUTED, TEAL, SAND = "#D32323", "#FF7A59", "#1F2430", "#7A7F8C", "#1B998B", "#FFF4EE"
 
 pio.templates["yelp"] = go.layout.Template(layout=dict(
     font=dict(family="Plus Jakarta Sans, Inter, sans-serif", color=INK, size=13),
-    colorway=[BLUE, CORAL, TEAL, "#072A66", "#5B6C8F", "#9AA0AD"],
+    colorway=[RED, CORAL, TEAL, "#D32323", "#5B6C8F", "#9AA0AD"],
     paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
     xaxis=dict(gridcolor="#EFE7E2", zeroline=False, linecolor="#E5DAD3", title_font=dict(size=12, color=MUTED)),
     yaxis=dict(gridcolor="#EFE7E2", zeroline=False, linecolor="#E5DAD3", title_font=dict(size=12, color=MUTED)),
