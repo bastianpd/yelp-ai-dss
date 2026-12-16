@@ -82,7 +82,7 @@ h2, h3 {font-weight:700; letter-spacing:-.01em;}
 section[data-testid="stSidebar"] {background:#fff; border-right:1px solid #F0E6E0;}
 
 .hero {background: radial-gradient(1200px 400px at 90% -20%, #034C75, transparent),
-        linear-gradient(120deg,#B81414 0%,#D32323 45%,#FF6B4A 100%);
+        linear-gradient(120deg,#B81414 0%,#D32323 45%,#3A3278 100%);
        border-radius:24px; padding:44px 46px; color:#fff; margin-bottom:26px;
        box-shadow:0 18px 40px -18px rgba(211,35,35,.55);}
 .hero .eyebrow {display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
